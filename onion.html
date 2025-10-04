@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onion Web</title>
+    <link rel="stylesheet" href="onion.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добро пожаловать</h2>
+                <p>Введите ваш никнейм чтобы продолжить</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Введите ваш никнейм" required maxlength="50">
+                </div>
+                <button type="submit" class="login-btn">
+                    <span>Войти</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="mainContent" class="main-content hidden">
+        <header class="header">
+            <div class="header-left">
+                <a href="https://t.me/+9UYe6z4-DRwzMzIy" class="logo-link">
+                    <div class="logo-container">
+                        <img src="onion.jpg" alt="Onion Logo" class="logo-image">
+                        <span class="logo-text">𝐱𝐯𝐧🥀 ядеркаground</span>
+                    </div>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="user-menu">
+                    <i class="fas fa-user-circle user-icon"></i>
+                    <span id="userDisplayName" class="username"></span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="notification" class="notification hidden">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Запрос на получение данных...</span>
+        </div>
+
+        <main class="content">
+            <div class="blocks-container">
+                <div class="block-row">
+                    <div class="content-block">
+                        <div class="block-icon">📱</div>
+                        <h3 class="block-title">Поиск по номеру телефона</h3>
+                        <div class="search-examples">
+                            <p><strong><i>Примеры ввода:</i></strong></p>
+                            <p><strong><i>1. 7999888777</i></strong></p>
+                            <p><strong><i>2. +7999888777</i></strong></p>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" class="search-input" placeholder="Введите номер телефона" data-type="phone" maxlength="20">
+                                <button class="search-btn" data-type="phone">Поиск</button>
+                            </div>
+                        </div>
+                        <div class="result-container hidden">
+                            <div class="result-header">
+                                <span class="result-title">Результаты поиска</span>
+                                <div class="result-controls">
+                                    <button class="result-nav-btn prev-btn" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span class="result-counter">1/1</span>
+                                    <button class="result-nav-btn next-btn" disabled>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="command-line">
+                                <div class="command-output" id="phone-result"></div>
+                            </div>
+                            <div class="raw-data-container hidden">
+                                <div class="raw-data-toggle">
+                                    <i class="fas fa-code"></i>
+                                    <span>Показать сырые данные API</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <pre class="raw-data" id="phone-raw"></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-block">
+                        <div class="block-icon">📧</div>
+                        <h3 class="block-title">Поиск по почте</h3>
+                        <div class="search-examples">
+                            <p><strong><i>Примеры ввода:</i></strong></p>
+                            <p><strong><i>1. example@mail.ru</i></strong></p>
+                            <p><strong><i>2. user@gmail.com</i></strong></p>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" class="search-input" placeholder="Введите email адрес" data-type="email" maxlength="100">
+                                <button class="search-btn" data-type="email">Поиск</button>
+                            </div>
+                        </div>
+                        <div class="result-container hidden">
+                            <div class="result-header">
+                                <span class="result-title">Результаты поиска</span>
+                                <div class="result-controls">
+                                    <button class="result-nav-btn prev-btn" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span class="result-counter">1/1</span>
+                                    <button class="result-nav-btn next-btn" disabled>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="command-line">
+                                <div class="command-output" id="email-result"></div>
+                            </div>
+                            <div class="raw-data-container hidden">
+                                <div class="raw-data-toggle">
+                                    <i class="fas fa-code"></i>
+                                    <span>Показать сырые данные API</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <pre class="raw-data" id="email-raw"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="block-row">
+                    <div class="content-block">
+                        <div class="block-icon">🔢</div>
+                        <h3 class="block-title">Поиск по ИНН</h3>
+                        <div class="search-examples">
+                            <p><strong><i>Примеры ввода:</i></strong></p>
+                            <p><strong><i>1. 1234567890</i></strong></p>
+                            <p><strong><i>2. 9876543210</i></strong></p>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" class="search-input" placeholder="Введите ИНН" data-type="inn" maxlength="12">
+                                <button class="search-btn" data-type="inn">Поиск</button>
+                            </div>
+                        </div>
+                        <div class="result-container hidden">
+                            <div class="result-header">
+                                <span class="result-title">Результаты поиска</span>
+                                <div class="result-controls">
+                                    <button class="result-nav-btn prev-btn" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span class="result-counter">1/1</span>
+                                    <button class="result-nav-btn next-btn" disabled>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="command-line">
+                                <div class="command-output" id="inn-result"></div>
+                            </div>
+                            <div class="raw-data-container hidden">
+                                <div class="raw-data-toggle">
+                                    <i class="fas fa-code"></i>
+                                    <span>Показать сырые данные API</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <pre class="raw-data" id="inn-raw"></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-block">
+                        <div class="block-icon">📋</div>
+                        <h3 class="block-title">Поиск по СНИЛС</h3>
+                        <div class="search-examples">
+                            <p><strong><i>Примеры ввода:</i></strong></p>
+                            <p><strong><i>1. 123-456-789 00</i></strong></p>
+                            <p><strong><i>2. 12345678900</i></strong></p>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" class="search-input" placeholder="Введите СНИЛС" data-type="snils" maxlength="14">
+                                <button class="search-btn" data-type="snils">Поиск</button>
+                            </div>
+                        </div>
+                        <div class="result-container hidden">
+                            <div class="result-header">
+                                <span class="result-title">Результаты поиска</span>
+                                <div class="result-controls">
+                                    <button class="result-nav-btn prev-btn" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span class="result-counter">1/1</span>
+                                    <button class="result-nav-btn next-btn" disabled>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="command-line">
+                                <div class="command-output" id="snils-result"></div>
+                            </div>
+                            <div class="raw-data-container hidden">
+                                <div class="raw-data-toggle">
+                                    <i class="fas fa-code"></i>
+                                    <span>Показать сырые данные API</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <pre class="raw-data" id="snils-raw"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="onion.js"></script>
+</body>
+</html>
